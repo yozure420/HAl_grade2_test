@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>My Page</h2>
+<p>
+    ようこそ、{{ user_id }}さん
+</p>
+
+<div><a href="{{url_for("index")}}">index</a></div>
+<div><a href="{{url_for("logout")}}">logout</a></div>
+
+{% endblock %}

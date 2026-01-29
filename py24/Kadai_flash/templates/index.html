@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Index</h2>
+{% if not session.get('user_id') %}
+<a href="{{ url_for("login") }}">Login</a>
+{% else %}
+<a href="{{url_for("myPage")}}">myPage</a>
+{% endif %}
+
+{% endblock %}
