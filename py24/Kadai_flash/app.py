@@ -6,7 +6,7 @@ USERS = [
 
 from flask import Flask,render_template,redirect,url_for,request,flash,session
 app = Flask(__name__)
-app.secret_key = 'your-secret-key-here'
+app.secret_key = 'www'
 @app.route("/")
 def index():
     return render_template('index.html')
@@ -18,15 +18,18 @@ def login():
         password = request.form.get('password')
         if not user_id:
             flash("IDは??ねぇ、IDは????")
+            return redirect(url_for('login'))
         elif not password:
             flash("パスワード入れろやあぁぁ!!!")
+            return redirect(url_for('login'))
         else:
             user = [i for i in USERS if i['id'] == user_id and i['password'] == password]
             if user:
                 session['user_id'] = user_id
                 return redirect(url_for('myPage'))
             else:
-                flash('IDまたはPAsswordが異なります')
+                flash('IDまたはPasswordが異なります')
+                return redirect(url_for('login'))
     return render_template('login.html')
 
 @app.route("/myPage",methods=["GET","POST"])
@@ -44,4 +47,4 @@ def logout():
     return redirect(url_for('index'))
 
 if __name__ == "__main__":
-    app.run('0.0.0.0',80,True)  
+    app.run('0.0.0.0',80,True) 
